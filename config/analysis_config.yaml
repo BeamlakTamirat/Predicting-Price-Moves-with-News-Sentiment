@@ -1,0 +1,41 @@
+# Financial News Sentiment Analysis Configuration
+
+# Data paths
+data:
+  news_file: "data/newsData/raw_analyst_ratings.csv"
+  market_data_dir: "data/yfinance_data/Data/"
+  output_dir: "data/processed/"
+
+# Analysis parameters
+analysis:
+  sentiment:
+    vader_weight: 0.7
+    textblob_weight: 0.3
+    threshold_positive: 0.1
+    threshold_negative: -0.1
+  
+  technical_indicators:
+    sma_periods: [5, 10, 20, 50]
+    ema_periods: [5, 10, 20, 50]
+    rsi_period: 14
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+  
+  correlation:
+    max_lags: 5
+    rolling_window: 30
+    significance_level: 0.05
+
+# Visualization settings
+visualization:
+  figure_size: [12, 8]
+  dpi: 300
+  style: "seaborn-v0_8"
+  color_palette: "husl"
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/analysis.log"
